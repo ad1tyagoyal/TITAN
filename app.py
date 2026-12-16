@@ -1,0 +1,21 @@
+from vault.connectors.fryers_api_client import FryersAPIClient
+from vault.dto.fyers_history_payload import (
+    CandleIntervalResolution,
+    HistoryPayloadDateFormat,
+)
+
+if __name__ == "__main__":
+    client = FryersAPIClient()
+
+    history_data = client.get_history_prices(
+        symbols=["NSE:SBIN-EQ", "NSE:RELIANCE-EQ"],
+        candle_interval=CandleIntervalResolution.ONE_DAY,
+        intended_date_format=HistoryPayloadDateFormat.EPOCH_VALUE,
+        start_date="2025-03-09",
+        end_date="2025-03-12",
+        cont_flag=1
+    )
+
+    for data in history_data:
+        print(data)
+        print("\n")
