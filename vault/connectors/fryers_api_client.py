@@ -1,11 +1,14 @@
+import csv
 import os
 import webbrowser
 from dataclasses import asdict
 from typing import Any, cast
 
+import requests
 from dotenv import load_dotenv
 from fyers_apiv3 import fyersModel
 
+from utils.constants import FYERS_SECURITY_MASTERS_LINK
 from utils.date_time import date_to_epoch_ist
 from vault.dto.fyers_history_payload import (
     CandleIntervalResolution,
@@ -13,6 +16,7 @@ from vault.dto.fyers_history_payload import (
     HistoryPayloadDateFormat,
 )
 from vault.dto.fyers_history_response import CandleData, FyersHistoryResponse
+from vault.dto.fyers_symbols_master import FyersSymbolMaster
 
 
 class AccessTokenGenerationError(Exception):
@@ -201,5 +205,32 @@ class FryersAPIClient:
             )
 
             result.append(history_data)
+
+        return result
+
+    def get_latest_symbols_master(
+        self
+    ) -> list[FyersSymbolMaster]:
+        response = requests.get(FYERS_SECURITY_MASTERS_LINK)
+        response.raise_for_status()
+        lines = response.text.splitlines()
+        csv_reader = csv.reader(lines)
+
+        result: list[FyersSymbolMaster] = []
+        for row in csv_reader:
+            if not row or row[0] == "Fytoken":
+                continue
+
+            symbol_data = FyersSymbolMaster(
+                fy_token=int(row[0]),
+                symbol_ticker=row[9],
+                isin=row[5],
+                last_update_date_epoch=date_to_epoch_ist(row[7]),
+                expiry_date_epoch=date_to_epoch_ist(row[8]),
+                exchange=int(row[10]),
+                security_type=int(row[2]),
+                currency="INR"
+            )
+            result.append(symbol_data)
 
         return result
