@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo
 
 def date_to_epoch_ist(date_str: str) -> int:
     """Converts date (yyyy-mm-dd) to epoch seconds"""
+    if len(date_str.strip()) == 0 or date_str in ("", "None", None): return -1
     dt = datetime.strptime(date_str, "%Y-%m-%d")
     dt_ist = dt.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
     return int(dt_ist.timestamp())
