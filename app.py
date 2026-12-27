@@ -1,11 +1,13 @@
-from vault.connectors.fryers_api_client import FryersAPIClient
+# from vault.connectors.fryers_api_client import FryersAPIClient
 from vault.dto.fyers_history_payload import (
     CandleIntervalResolution,
-    HistoryPayloadDateFormat,
+    # HistoryPayloadDateFormat,
 )
+from vault.transforms.normalize import normalize_test
 
 if __name__ == "__main__":
-    client = FryersAPIClient()
+    # client = FryersAPIClient()
+    candle_interval = CandleIntervalResolution.ONE_MINUTE
 
     # history_data = client.get_history_prices(
     #     symbols=["NSE:SBIN-EQ", "NSE:RELIANCE-EQ"],
@@ -16,6 +18,8 @@ if __name__ == "__main__":
     #     cont_flag=1
     # )
 
-    symbols_master_data = client.get_latest_symbols_master()
-    print(len(symbols_master_data))
-    print(symbols_master_data[0])
+    # symbols_master_data = client.get_latest_symbols_master()
+    # print(len(symbols_master_data))
+    # print(symbols_master_data[0])
+
+    normalize_test(candle_interval=candle_interval)
