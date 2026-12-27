@@ -21,6 +21,7 @@ def _sort_candles_data_by_time(candles_data: pl.DataFrame):
 
 def _handle_missing_values(candles_data: pl.DataFrame, candle_interval: CandleIntervalResolution):
     # candles_data is already sorted by time
+    # TODO: use NumPy for better performance
     candle_gap = candle_interval_to_seconds(candle_interval)
     missing_candles: list[CandleData] = []
     for idx in range(1, len(candles_data)):

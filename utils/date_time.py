@@ -1,6 +1,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
+
 from vault.dto.fyers_history_payload import CandleIntervalResolution
+
 
 def date_to_epoch_ist(date_str: str) -> int:
     """Converts date (yyyy-mm-dd) to epoch seconds"""
