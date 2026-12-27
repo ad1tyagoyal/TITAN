@@ -51,7 +51,11 @@ def _handle_missing_values(candles_data: pl.DataFrame, candle_interval: CandleIn
     return candles_data
 
 def _remove_duplicates(candles_data: pl.DataFrame):
-    #TODO: implementation
+    candles_data = candles_data.unique(
+        subset=["epoch_time"],
+        keep="first",
+        maintain_order=True
+    )
     return candles_data
 
 def _filter_outliers(candles_data: pl.DataFrame):
